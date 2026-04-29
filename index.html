@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#0a2a38">
+    <title>Мир Блеска | Премиальная эпоксидная смола</title>
+    
+    <link rel="manifest" href="/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="background-container" id="backgroundContainer"></div>
+<div class="bg-overlay"></div>
+
+<div id="notification" class="notification hidden"></div>
+
+<div id="contactModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title">📞 Оформление заказа</h3>
+            <button class="modal-close" id="closeContactModalBtn">✕</button>
+        </div>
+        <form id="contactForm">
+            <label class="form-label">Ваше имя *</label>
+            <input type="text" id="customerName" class="form-input" placeholder="Иван Петров" required>
+            
+            <label class="form-label">Телефон *</label>
+            <input type="tel" id="customerPhone" class="form-input" placeholder="+7 (999) 123-45-67" required>
+            
+            <label class="form-label">Email (необязательно)</label>
+            <input type="email" id="customerEmail" class="form-input" placeholder="ivan@example.com">
+            
+            <label class="form-label">Комментарий к заказу</label>
+            <textarea id="orderComment" class="form-textarea" rows="3" placeholder="Укажите пожелания..."></textarea>
+            
+            <div class="checkbox-wrapper">
+                <input type="checkbox" id="agreeTerms" required>
+                <label for="agreeTerms">Я согласен на обработку персональных данных</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full">✅ Подтвердить заказ</button>
+            <button type="button" class="btn btn-outline btn-full" id="cancelContactBtn">Отмена</button>
+        </form>
+    </div>
+</div>
+
+<div id="cartOverlay" class="cart-overlay hidden"></div>
+<div id="cartSidebar" class="cart-sidebar hidden">
+    <div class="cart-header">
+        <h3>🛒 Корзина</h3>
+        <button id="closeCartBtn" class="close-cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Итого</span>
+            <span id="cartTotal">0 ₽</span>
+        </div>
+        <button id="checkoutBtn" class="checkout-btn">Оформить заказ</button>
+    </div>
+</div>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-content">
+            <span id="displayAddress"></span>
+            <span id="displayContacts"></span>
+        </div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo-wrapper">
+                <span class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">МИР БЛЕСКА</span>
+                <span class="logo-subtitle">Ейск · Азовское море</span>
+            </div>
+            <button id="cartBtn" class="cart-button">🛒 <span id="cartCount">0</span></button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div id="heroSubtitle" class="hero-subtitle"></div>
+            <h1 id="heroTitle" class="hero-title"></h1>
+            <p id="heroDescription" class="hero-description"></p>
+            <button id="catalogBtn" class="btn btn-primary">Открыть каталог</button>
+        </div>
+    </div>
+</section>
+
+<section class="catalog">
+    <div class="container">
+        <h2 class="section-title">Наши работы</h2>
+        <div id="productGrid" class="product-grid"></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div id="footerCopyright"></div>
+            <div id="footerLocation"></div>
+        </div>
+    </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
